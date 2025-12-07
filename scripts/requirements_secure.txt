@@ -1,0 +1,52 @@
+# Azure Architecture Recommender Agent - Secure Requirements
+# Updated to use Managed Identity authentication instead of API keys
+
+# PDF Processing
+pdf2image>=1.16.3
+pymupdf>=1.23.0
+
+# Azure AI Services
+# Note: All Azure services now use DefaultAzureCredential (Managed Identity)
+azure-ai-projects>=1.0.0
+azure-ai-evaluation>=1.0.0
+azure-ai-documentintelligence==1.0.2
+
+# Azure Search (with RBAC support)
+azure-search-documents>=11.6.0b4
+
+# Azure Storage (with Managed Identity support)
+azure-storage-blob==12.22.0
+
+# Azure Identity (for Managed Identity)
+azure-identity>=1.16.0
+
+# Azure Key Vault (for secure secrets management)
+azure-keyvault-secrets>=4.8.0
+
+# Azure Management
+azure-mgmt-authorization>=4.0.0
+
+# OpenAI (with Azure AD authentication support)
+openai>=1.54.0
+
+# Bot Framework
+teams-ai>=1.6.0,<2.0.0
+botbuilder-core>=4.16.0
+botbuilder-schema>=4.16.0
+botbuilder-integration-aiohttp>=4.16.0
+
+# Web Framework
+aiohttp>=3.9.0
+uvicorn[standard]>=0.27.0
+
+# Microsoft Graph (for user authorization)
+msgraph>=1.6.0
+
+# Data Processing
+pydantic>=2.6.0
+python-dotenv>=1.0.0
+msal>=1.31.0
+
+# Note: Removed insecure dependencies:
+# - No more langchain-openai (replaced with native openai client + managed identity)
+# - No need for explicit API key management
